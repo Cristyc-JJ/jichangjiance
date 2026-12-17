@@ -1,0 +1,27 @@
+{
+  "key": "129520be219946048ec38c9231f9c190",
+  "keyLocation": "https://jichangjiance.net/129520be219946048ec38c9231f9c190.txt",
+  "submissions": [
+    {
+      "timestamp": "2026-12-17T13:31:32.894Z",
+      "mode": "dry-run",
+      "pendingCount": 346,
+      "added": 346,
+      "modified": 0,
+      "deleted": 0,
+      "sampleUrls": [
+        "https://jichangjiance.net/about/",
+        "https://jichangjiance.net/apple-id/",
+        "https://jichangjiance.net/blog/2026-airport-annual-observation/",
+        "https://jichangjiance.net/blog/2027-airport-recommendation-guide/",
+        "https://jichangjiance.net/blog/2027-stable-airport-selection/",
+        "https://jichangjiance.net/blog/advanced-rules-config/",
+        "https://jichangjiance.net/blog/ai-network-acceleration/",
+        "https://jichangjiance.net/blog/airport-exit-scam-warning-guide/",
+        "https://jichangjiance.net/blog/airport-mass-outage-guide/",
+        "https://jichangjiance.net/blog/airport-node-testing-methodology/"
+      ],
+      "note": "Dry-run only. Pass --submit after production deployment to notify IndexNow."
+    }
+  ]
+}

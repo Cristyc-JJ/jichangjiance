@@ -7,7 +7,15 @@
     "start": "astro dev",
     "build": "astro build && node scripts/copy_build.js",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "audit:seo": "node scripts/seo-audit.mjs --mode=seo",
+    "audit:content": "node scripts/seo-audit.mjs --mode=content",
+    "audit:links": "node scripts/seo-audit.mjs --mode=links",
+    "audit:keywords": "node scripts/seo-audit.mjs --mode=keywords",
+    "audit:schema": "node scripts/seo-audit.mjs --mode=schema",
+    "audit:index": "node scripts/seo-audit.mjs --mode=index",
+    "audit:news": "node scripts/hotspot-tracker.mjs",
+    "indexnow:dry": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.0",

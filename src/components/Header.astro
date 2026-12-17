@@ -4,18 +4,19 @@ const cleanPath = currentPath.replace(/^\//, '').replace(/\/$/, '');
 const segments = cleanPath ? cleanPath.split('/') : [];
 const depth = segments.length;
 const prefix = depth === 0 ? './' : '../'.repeat(depth);
-const homeHref = depth === 0 ? './index.html' : prefix + 'index.html';
+const homeHref = '/';
 
 const navItems = [
-  { label: '机场检测推荐', path: '', rawHref: '/' },
+  { label: '机场推荐', path: '', rawHref: '/' },
+  { label: '热点情报', path: 'news', rawHref: '/news/', hot: true },
+  { label: '状态监控', path: 'status', rawHref: '/status/' },
+  { label: '风险预警', path: 'risk', rawHref: '/risk/' },
   { label: '机场评测', path: 'reviews', rawHref: '/reviews/' },
-  { label: '机场优惠码', path: 'coupons', rawHref: '/coupons/', hot: true },
-  { label: '客户端教程与下载', path: 'downloads', rawHref: '/downloads/' },
-  { label: '科学上网', path: 'knowledge', rawHref: '/knowledge/' },
-  { label: 'AI工具推荐', path: 'topics/ai-tools', rawHref: '/topics/ai-tools/' },
-  { label: '免费美区ID共享', path: 'apple-id', rawHref: '/apple-id/' },
+  { label: '检测报告', path: 'reports', rawHref: '/reports/' },
+  { label: '优惠码', path: 'coupons', rawHref: '/coupons/' },
+  { label: '客户端下载', path: 'downloads', rawHref: '/downloads/' },
+  { label: '知识库', path: 'knowledge', rawHref: '/knowledge/' },
   { label: '问题库', path: 'faq', rawHref: '/faq/' },
-  { label: '关于我们', path: 'about', rawHref: '/about/' },
 ];
 ---
 
@@ -43,7 +44,7 @@ const navItems = [
       <nav class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto whitespace-nowrap scrollbar-none text-xs sm:text-sm font-semibold ml-4">
         {navItems.map((item) => {
           const isActive = currentPath === item.rawHref || (item.rawHref !== '/' && currentPath.startsWith(item.rawHref));
-          const targetHref = item.path === '' ? homeHref : `${prefix}${item.path}/index.html`;
+          const targetHref = item.rawHref;
           return (
             <a
               href={targetHref}

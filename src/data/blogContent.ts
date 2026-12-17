@@ -1,8 +1,10 @@
 import { generatedKnowledgeContent } from './generatedKnowledge';
+import { v12ContentMap } from './v12Content';
 
 // 深度 SEO 教程文章正文库
 export const blogContentMap: Record<string, string> = {
   ...generatedKnowledgeContent,
+  ...v12ContentMap,
   'what-is-airport-service': `
 <h2>一、引言：什么是“机场服务”？</h2>
 <p>

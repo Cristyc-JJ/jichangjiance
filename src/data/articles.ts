@@ -1,5 +1,6 @@
 // 文章数据
 import { generatedKnowledgeArticles } from './generatedKnowledge';
+import { v12Articles } from './v12Articles';
 export interface Article {
   slug: string;
   title: string;
@@ -9,6 +10,7 @@ export interface Article {
   author: string;
   publishDate: string;
   updateDate?: string;
+  readTime?: string;
   featured?: boolean;
   faqs?: Array<{ question: string; answer: string }>;
 }
@@ -29,9 +31,11 @@ export const categories = [
   '流媒体与 AI',
   '跨境商业',
   '评测与排行',
+  '风险与排查',
 ];
 
 export const articles: Article[] = [
+  ...v12Articles,
   ...generatedKnowledgeArticles,
   {
     slug: 'what-is-airport-service',

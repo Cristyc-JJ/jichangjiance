@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+  <channel>
+    <title>机场检测观察 - 实时热点情报与深度评测 RSS</title>
+    <link>https://jichangjiance.net/</link>
+    <description>机场推荐排行榜、实时节点故障核验、跑路风险预警与独立评测方法论。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Thu, 17 Dec 2026 13:31:13 GMT</lastBuildDate>
+    <item>
+      <title><![CDATA[吹雪云跑路了吗？2026年12月线路故障公告与恢复进展]]></title>
+      <link>https://jichangjiance.net/news/chuixueyun-2026-12-outage/</link>
+      <guid>https://jichangjiance.net/news/chuixueyun-2026-12-outage/</guid>
+      <pubDate>Thu, 17 Dec 2026 13:25:00 GMT</pubDate>
+      <description><![CDATA[吹雪云（Chuixueyun）2026年12月17日节点全部离线事件核验：整理 Telegram 官方频道第45号公告原文、亚马逊风控与上游 IPA 接口故障原因、官方恢复预期与用户应急建议。]]></description>
+    </item>
+    <item>
+      <title><![CDATA[良心云跑路了吗？12月17日节点异常、运行状态与最新进展]]></title>
+      <link>https://jichangjiance.net/news/liangxinyun-2026-12-status/</link>
+      <guid>https://jichangjiance.net/news/liangxinyun-2026-12-status/</guid>
+      <pubDate>Thu, 17 Dec 2026 13:25:00 GMT</pubDate>
+      <description><![CDATA[良心云（Liangxinyun）2026年12月17日运行状态核验：汇总第三方测速平台 cejichang.com 当日晚间连续检测样本（14节点样本中2个在线 vs 下午34节点29个在线），区分第三方口径与本站结论。]]></description>
+    </item>
+    <item>
+      <title><![CDATA[2027 机场推荐完整指南：跨年稳定性选型、主力与备用组合策略]]></title>
+      <link>https://jichangjiance.net/blog/2027-airport-recommendation-guide/</link>
+      <guid>https://jichangjiance.net/blog/2027-airport-recommendation-guide/</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[面向 2027 年的机场推荐与选型全指南：解析 IEPL/IPLC 专线与 BGP 中转差异、月付验证法、AI/流媒体兼容性及“主力+备用”防单点故障方案。]]></description>
+    </item>
+    <item>
+      <title><![CDATA[2026 机场推荐年度观察：线路演进、风控变化与行业风险复盘]]></title>
+      <link>https://jichangjiance.net/blog/2026-airport-annual-observation/</link>
+      <guid>https://jichangjiance.net/blog/2026-airport-annual-observation/</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[复盘 2026 年机场行业技术与风险变化：Reality/Hysteria2 协议普及、上游云商风控收紧（如 12 月亚马逊事件）及高性价比选型启示。]]></description>
+    </item>
+    <item>
+      <title><![CDATA[2027 稳定机场怎么选：延迟 P95、丢包率与晚高峰可用率评估]]></title>
+      <link>https://jichangjiance.net/blog/2027-stable-airport-selection/</link>
+      <guid>https://jichangjiance.net/blog/2027-stable-airport-selection/</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[拆解稳定机场的量化判断标准：为什么不能只看最低延迟和峰值速度，如何用晚高峰 P95、抖动与官方故障响应速度筛选靠谱机场。]]></description>
+    </item>
+    <item>
+      <title><![CDATA[机场大面积线路故障时怎么办？应急切换、订阅排查与防骗清单]]></title>
+      <link>https://jichangjiance.net/blog/airport-mass-outage-guide/</link>
+      <guid>https://jichangjiance.net/blog/airport-mass-outage-guide/</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[当主力机场突然节点全部超时时，按步骤完成本地排障、官方频道核验、备用线路切换与防范钓鱼私信骗局。]]></description>
+    </item>
+    <item>
+      <title><![CDATA[为什么多个机场会同时出现节点超时？上游风控、BGP 绕路与跨境拥堵解析]]></title>
+      <link>https://jichangjiance.net/blog/why-multiple-airports-timeout/</link>
+      <guid>https://jichangjiance.net/blog/why-multiple-airports-timeout/</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[解释为何多家机场会在同一时间段集体出现超时或掉线：上游云商高风控、配置下发接口故障、海底光缆波动与运营商 QoS。]]></description>
+    </item>
+    <item>
+      <title><![CDATA[机场临时维护与永久停运（跑路）怎么区分？7 大可核验信号]]></title>
+      <link>https://jichangjiance.net/blog/distinguish-maintenance-vs-exit-scam/</link>
+      <guid>https://jichangjiance.net/blog/distinguish-maintenance-vs-exit-scam/</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[客观对比临时技术维护与真实跑路的关键差异：官方公告透明度、历史运营连续性、工单响应、新购入口状态与多地区节点存活率。]]></description>
+    </item>
+    <item>
+      <title><![CDATA[机场突然失联后如何保护账户与剩余预付款？证据留存与止损步骤]]></title>
+      <link>https://jichangjiance.net/blog/protect-account-after-outage/</link>
+      <guid>https://jichangjiance.net/blog/protect-account-after-outage/</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[机场长时间失联或疑似跑路后的实用止损流程：订阅链接隔离、密码修改、支付账单留存与避免二次被骗指南。]]></description>
+    </item>
+    <item>
+      <title><![CDATA[选购机场时如何降低长期预付风险？月付验证与备用冗余方案]]></title>
+      <link>https://jichangjiance.net/blog/reduce-prepayment-risk-guide/</link>
+      <guid>https://jichangjiance.net/blog/reduce-prepayment-risk-guide/</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[通过短周期付费、分散预算与观察运营历史，将单家机场故障或停运带来的经济与断网损失降到最低。]]></description>
+    </item>
+    <item>
+      <title><![CDATA[机场跑路预警观察指南：从公告停更、工单积压到上游异常的早期识别]]></title>
+      <link>https://jichangjiance.net/blog/airport-exit-scam-warning-guide/</link>
+      <guid>https://jichangjiance.net/blog/airport-exit-scam-warning-guide/</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[系统梳理机场跑路前的常见早期征兆与核验方法，帮助用户在续费前做出理性风控决策。]]></description>
+    </item>
+    <item>
+      <title><![CDATA[机场节点检测方法详解：如何区分官网可达性与真实节点可用性]]></title>
+      <link>https://jichangjiance.net/blog/airport-node-testing-methodology/</link>
+      <guid>https://jichangjiance.net/blog/airport-node-testing-methodology/</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[详解机场测速与连通性检测的技术口径：TCP/TLS 握手、延迟 P50/P95、抖动、下载吞吐与第三方抽检视角的局限性。]]></description>
+    </item>
+    <item>
+      <title><![CDATA[机场订阅突然失效的 8 大常见原因与客户端自查步骤]]></title>
+      <link>https://jichangjiance.net/blog/subscription-failure-reasons/</link>
+      <guid>https://jichangjiance.net/blog/subscription-failure-reasons/</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[遇到客户端更新订阅失败、节点全部消失或报错 403/502 时，按 8 步排查订阅链接、系统时间、客户端内核与官网域名变更。]]></description>
+    </item>
+    <item>
+      <title><![CDATA[机场流量倍率计算方法与隐形扣费识别指南]]></title>
+      <link>https://jichangjiance.net/blog/airport-traffic-multiplier-explained/</link>
+      <guid>https://jichangjiance.net/blog/airport-traffic-multiplier-explained/</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[解释 0.5x、1.0x、2.0x 与 5.0x 节点倍率的实际扣费规则，教您识别高倍率陷阱并计算真实可用流量成本。]]></description>
+    </item>
+    <item>
+      <title><![CDATA[便宜机场与高价专线机场到底有什么区别？成本结构与适用场景对比]]></title>
+      <link>https://jichangjiance.net/blog/cheap-vs-expensive-airports/</link>
+      <guid>https://jichangjiance.net/blog/cheap-vs-expensive-airports/</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[从跨境带宽采购成本、IP 纯净度、晚高峰冗余与客服体系出发，对比 10 元档便宜机场与 30–50 元专线机场的核心差异。]]></description>
+    </item>
+    <item>
+      <title><![CDATA[机场性价比怎么计算？有效带宽、倍率折算与故障停机成本模型]]></title>
+      <link>https://jichangjiance.net/blog/airport-value-calculation/</link>
+      <guid>https://jichangjiance.net/blog/airport-value-calculation/</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[用可量化的公式计算机场真实性价比：月付单价 ÷（总流量 ÷ 平均倍率）× 晚高峰可用率，避开虚假低价套路。]]></description>
+    </item>
+    <item>
+      <title><![CDATA[高速机场的实际判断方法：并发吞吐、晚高峰衰减与流媒体缓冲实测]]></title>
+      <link>https://jichangjiance.net/blog/high-speed-airport-evaluation-method/</link>
+      <guid>https://jichangjiance.net/blog/high-speed-airport-evaluation-method/</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[教您用单线程/多线程对比、晚高峰速度留存率与 4K 首屏加载时间来判断一个机场是否真正高速。]]></description>
+    </item>
+    <item>
+      <title><![CDATA[Mihomo (Clash Meta) 内核知识百科：新协议支持、TUN 模式与分流演进]]></title>
+      <link>https://jichangjiance.net/blog/mihomo-kernel-encyclopedia/</link>
+      <guid>https://jichangjiance.net/blog/mihomo-kernel-encyclopedia/</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[全面梳理 Mihomo 内核与传统 Clash 内核的区别，详解 VLESS/Reality/Hysteria2 协议支持与 TUN 全局虚拟网卡最佳实践。]]></description>
+    </item>
+    <item>
+      <title><![CDATA[美区 Apple ID 共享安全吗？账号使用、退出与隐私保护指南]]></title>
+      <link>https://jichangjiance.net/blog/us-apple-id-sharing-safety/</link>
+      <guid>https://jichangjiance.net/blog/us-apple-id-sharing-safety/</guid>
+      <pubDate>Mon, 26 Oct 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[美区apple id共享实用指南：围绕账号与隐私边界给出专属步骤和检查表。]]></description>
+    </item>
+    <item>
+      <title><![CDATA[美区 Apple ID 共享下载指南：获取海外 App 的完整流程]]></title>
+      <link>https://jichangjiance.net/blog/us-apple-id-sharing-download-guide/</link>
+      <guid>https://jichangjiance.net/blog/us-apple-id-sharing-download-guide/</guid>
+      <pubDate>Mon, 26 Oct 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[为需要下载海外应用的 iOS 用户拆解美区apple id共享下载的真实场景、验证证据与风险边界。]]></description>
+    </item>
+    <item>
+      <title><![CDATA[机场推荐怎么选：从线路、稳定性到售后服务的完整判断框架]]></title>
+      <link>https://jichangjiance.net/blog/airport-recommendation-guide/</link>
+      <guid>https://jichangjiance.net/blog/airport-recommendation-guide/</guid>
+      <pubDate>Mon, 26 Oct 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[从“家庭网络需要同时兼顾网页、视频、手机和平板”出发讲清机场推荐，重点记录比较晚高峰连续可用率、备用线路和客服处理时长，避免把节点数量和宣传带宽当成核心指标会忽略实际拥堵。]]></description>
+    </item>
+    <item>
+      <title><![CDATA[VPN 推荐前先看懂：协议、线路与使用场景差异]]></title>
+      <link>https://jichangjiance.net/blog/vpn-recommendation-china/</link>
+      <guid>https://jichangjiance.net/blog/vpn-recommendation-china/</guid>
+      <pubDate>Mon, 26 Oct 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[为重视易用性与隐私的用户拆解VPN推荐的真实场景、验证证据与风险边界。]]></description>
+    </item>
+  </channel>
+</rss>

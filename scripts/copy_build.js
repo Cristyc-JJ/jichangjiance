@@ -77,7 +77,7 @@ if (fs.existsSync('dist')) {
   ];
 
   const subDirs = [
-    'reviews', 'topics', 'tag', 'category', 'brands', 'go', 'blog', 'downloads', 'knowledge', 'apple-id', 'free-nodes', 'about', 'compare', 'coupons'
+    'reviews', 'topics', 'tag', 'category', 'brands', 'go', 'blog', 'downloads', 'knowledge', 'apple-id', 'free-nodes', 'about', 'compare', 'coupons', 'news', 'status', 'risk', 'reports', 'methodology'
   ];
 
   logoFiles.forEach(file => {

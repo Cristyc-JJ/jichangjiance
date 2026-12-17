@@ -1,0 +1,99 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { airportStatusRecords } from '@/data/statusRegistry';
+
+const statusBadgeClass = (status: string) => {
+  if (status === '正常运行') return 'bg-emerald-100 text-emerald-800';
+  if (status === '部分线路异常' || status === '恢复观察中') return 'bg-amber-100 text-amber-800';
+  if (status === '大面积连接异常' || status === '官方确认终止服务') return 'bg-rose-100 text-rose-800';
+  return 'bg-slate-100 text-slate-700';
+};
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: '机场检测观察 — 机场运行状态与异常核验表',
+    description: '汇总各机场品牌当前运行状态、核验时间、信息来源类型（官方公告/第三方检测/官网公开资料）与样本说明。',
+    url: 'https://jichangjiance.net/status/',
+    creator: { '@type': 'Organization', name: '机场检测观察', url: 'https://jichangjiance.net/' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: 'https://jichangjiance.net/' },
+      { '@type': 'ListItem', position: 2, name: '运行状态监控', item: 'https://jichangjiance.net/status/' },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="机场运行状态监控中心：节点可用性核验与异常状态表 - 机场检测观察"
+  description="实时汇总机场运行状态：区分正常运行、部分线路异常、大面积连接异常、官方维护与最近无有效检测数据，明确标注每条状态的官方/第三方信源。"
+  keywords={['机场运行状态', '机场节点检测', '机场打不开查询', '机场故障监控', '机场可用率']}
+  jsonLd={schema}
+>
+  <Header />
+
+  <main class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <nav class="flex items-center gap-2 text-sm text-slate-500 font-medium">
+      <a href="/" class="hover:text-blue-600">首页</a>
+      <span>/</span>
+      <span class="text-blue-600 font-semibold">运行状态监控中心</span>
+    </nav>
+
+    <section class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs">
+      <h1 class="text-2xl sm:text-3xl font-black text-slate-900 mb-3">机场运行状态监控与核验中心</h1>
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
+        本页严格区分“官方公告”、“第三方检测”、“本站真实检测”与“官网公开资料”。没有实时后端探针数据时明确标注核验来源，绝不使用随机数模拟在线率。官网 HTTP 可达不等同于节点可用。
+      </p>
+      <div class="mt-4 flex flex-wrap gap-2 text-xs">
+        <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold">正常运行</span>
+        <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 font-bold">部分线路异常 / 恢复观察中</span>
+        <span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 font-bold">大面积连接异常 / 确认停服</span>
+        <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-bold">官方维护 / 尚待核实 / 最近无有效检测数据</span>
+      </div>
+    </section>
+
+    <section class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+            <tr>
+              <th class="px-4 py-3 font-bold">品牌</th>
+              <th class="px-4 py-3 font-bold">当前状态</th>
+              <th class="px-4 py-3 font-bold">线路/协议</th>
+              <th class="px-4 py-3 font-bold">信源类型</th>
+              <th class="px-4 py-3 font-bold">最后核验</th>
+              <th class="px-4 py-3 font-bold">核验摘要</th>
+              <th class="px-4 py-3 font-bold">详情</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            {airportStatusRecords.map((item) => (
+              <tr class="hover:bg-slate-50/80">
+                <td class="px-4 py-3.5 font-bold text-slate-900 whitespace-nowrap">{item.name}</td>
+                <td class="px-4 py-3.5 whitespace-nowrap">
+                  <span class={`px-2.5 py-1 rounded-full text-xs font-bold ${statusBadgeClass(item.status)}`}>{item.status}</span>
+                </td>
+                <td class="px-4 py-3.5 text-slate-600 whitespace-nowrap">{item.lineType}</td>
+                <td class="px-4 py-3.5 text-xs font-semibold text-blue-700 whitespace-nowrap">{item.sourceType}</td>
+                <td class="px-4 py-3.5 text-xs font-mono text-slate-500 whitespace-nowrap">{item.lastVerifiedAt}</td>
+                <td class="px-4 py-3.5 text-xs text-slate-600 max-w-md">{item.sampleSummary}</td>
+                <td class="px-4 py-3.5 whitespace-nowrap">
+                  <a href={item.detailUrl} class="text-xs font-bold text-blue-600 hover:underline">查看档案 →</a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>

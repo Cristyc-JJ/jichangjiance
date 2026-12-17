@@ -1,0 +1,23 @@
+cluster,keyword,search_intent,primary_url,secondary_urls,notes
+第一集群：机场推荐核心词,机场推荐,综合排行榜与选型总入口,https://jichangjiance.net/,https://jichangjiance.net/reviews/,首页为主承接页，/reviews/承接单品牌深度评测聚合
+第一集群：机场推荐核心词,2026机场推荐,2026年度机场榜单与实测,https://jichangjiance.net/,https://jichangjiance.net/blog/2026-airport-annual-observation/,首页承接榜单，专题文章承接年度长文复盘
+第一集群：机场推荐核心词,2027机场推荐,2027跨年机场选购与备用策略,https://jichangjiance.net/blog/2027-airport-recommendation-guide/,https://jichangjiance.net/,2027旗舰指南为主承接页，首页设专门板块导流
+第一集群：机场推荐核心词,机场推荐榜/机场排行榜/机场排名,商业推荐与客观实测榜单,https://jichangjiance.net/,https://jichangjiance.net/reviews/,首页排行榜明确区分推荐位与客观测试指标
+第一集群：机场推荐核心词,最新机场推荐/科学上网机场推荐,最新可用机场与科学上网入口,https://jichangjiance.net/,https://jichangjiance.net/knowledge/,首页承接推荐，知识库承接科普引导
+第二集群：选购决策词,稳定机场推荐,高可用率与晚高峰稳定机场,https://jichangjiance.net/blog/2027-stable-airport-selection/,https://jichangjiance.net/#stable-ranking,专题长文承接方法论，首页锚点展示榜单
+第二集群：选购决策词,高速机场推荐/低延迟机场推荐,大带宽与低延迟实测机场,https://jichangjiance.net/blog/high-speed-airport-evaluation-method/,https://jichangjiance.net/#speed-ranking,测速判断文章+首页高速榜
+第二集群：选购决策词,便宜机场推荐/性价比机场推荐/月付机场推荐,低价与月付高性价比机场,https://jichangjiance.net/blog/cheap-vs-expensive-airports/,https://jichangjiance.net/#value-ranking,价格对比长文+首页性价比榜+优惠码页
+第二集群：选购决策词,专线机场推荐,IPLC/IEPL专线机场评测,https://jichangjiance.net/blog/line-type-comparison/,https://jichangjiance.net/reviews/edgenova-2026/,线路科普+专线代表评测
+第二集群：选购决策词,好用机场推荐/靠谱机场推荐,新手避坑与综合靠谱推荐,https://jichangjiance.net/blog/how-to-choose-airport/,https://jichangjiance.net/blog/airport-recommendation-guide/,已有核心选购文章原地升级
+第三集群：梯子与科学上网,梯子推荐/2026梯子推荐/2027梯子推荐,梯子工具与机场服务选型,https://jichangjiance.net/blog/vpn-recommendation-china/,https://jichangjiance.net/,已有文章升级为协议与梯子选型入口
+第三集群：梯子与科学上网,科学上网推荐/科学上网工具/魔法上网/魔法梯子,科学上网知识科普与客户端导航,https://jichangjiance.net/knowledge/,https://jichangjiance.net/downloads/,知识库总览+客户端下载中心
+第四集群：检测与评测,机场测速/机场检测/机场测评,节点实测数据与检测档案,https://jichangjiance.net/status/,https://jichangjiance.net/methodology/,实时运行状态中心+检测方法论
+第四集群：检测与评测,机场稳定性测试/机场延迟测试/机场丢包率/机场晚高峰测速/机场节点检测,检测指标解读与历史报告,https://jichangjiance.net/reports/,https://jichangjiance.net/blog/airport-node-testing-methodology/,月度报告与脱敏数据下载+技术解读
+第五集群：应用场景,AI机场推荐/ChatGPT机场推荐/Claude网络连接/Gemini网络连接,AI工具网络解锁与风控优化,https://jichangjiance.net/topics/ai-tools/,https://jichangjiance.net/blog/chatgpt-access-guide/,AI专题页+AI网络需求深度文章
+第五集群：应用场景,流媒体机场推荐,Netflix/Disney+流媒体解锁,https://jichangjiance.net/topics/streaming-unlock/,https://jichangjiance.net/blog/netflix-unlock-guide/,流媒体专题+4K解锁指南
+第五集群：应用场景,Clash机场推荐/Windows机场/Mac机场,Clash Verge Rev与桌面端配置,https://jichangjiance.net/downloads/,https://jichangjiance.net/blog/clash-windows-setup/,下载中心+各平台配置教程
+第五集群：应用场景,小火箭机场推荐,iOS Shadowrocket与美区ID安全指引,https://jichangjiance.net/apple-id/,https://jichangjiance.net/blog/ios-shadowrocket-guide/,保留现有URL并强化账号安全与官方渠道指引
+第六集群：风险与故障,机场跑路/机场跑路预警/机场关闭/机场打不开/机场节点超时/机场订阅失效/机场线路故障/机场退款/机场恢复时间/机场替代方案,实时故障情报与风险防范,https://jichangjiance.net/risk/,https://jichangjiance.net/news/,风险预警中心+实时热点情报中心
+第六集群：风险与故障,吹雪云跑路/吹雪云节点超时/吹雪云线路故障/吹雪云恢复时间,吹雪云事件核验追踪,https://jichangjiance.net/news/chuixueyun-2026-12-outage/,https://jichangjiance.net/status/,热点专题页（持续原地更新）
+第六集群：风险与故障,良心云跑路/良心云节点失效/良心云最新消息/良心云恢复时间,良心云事件核验追踪,https://jichangjiance.net/news/liangxinyun-2026-12-status/,https://jichangjiance.net/status/,热点专题页（持续原地更新）
+第七集群：品牌实体,EdgeNova/极连云/光年梯/速界/可信云/山水云/快狸/秒秒云/云图/瞬云等品牌名+评测/价格/状态,单品牌独立档案与评测,https://jichangjiance.net/brands/,https://jichangjiance.net/reviews/,/brands/[slug]/档案页与/reviews/[slug]/评测页互补联动

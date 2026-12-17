@@ -1,0 +1,100 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { newsEvents } from '@/data/news';
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: '机场跑路预警与风险观察中心 - 机场检测观察',
+    url: 'https://jichangjiance.net/risk/',
+    description: '教您区分临时维护、上游风控与真实跑路，提供近期异常事件档案、预付款保护建议与应急切换方案。',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: 'https://jichangjiance.net/' },
+      { '@type': 'ListItem', position: 2, name: '风险观察中心', item: 'https://jichangjiance.net/risk/' },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="机场跑路预警与风险观察中心：故障核验、跑路识别与自救指南 - 机场检测观察"
+  description="机场跑路预警与风险排查中心：汇总近期节点异常事件，说明如何区分临时维护与永久停运、如何降低长期预付风险以及断连后的应急处置。"
+  keywords={['机场跑路预警', '机场跑路', '机场关闭怎么区分', '机场退款', '机场风险评估']}
+  jsonLd={schema}
+>
+  <Header />
+
+  <main class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <nav class="flex items-center gap-2 text-sm text-slate-500 font-medium">
+      <a href="/" class="hover:text-blue-600">首页</a>
+      <span>/</span>
+      <span class="text-blue-600 font-semibold">跑路预警与风险观察中心</span>
+    </nav>
+
+    <section class="bg-gradient-to-br from-amber-950 via-slate-900 to-rose-950 rounded-3xl p-6 sm:p-10 text-white shadow-lg">
+      <span class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200 text-xs font-bold inline-block mb-3">RISK &amp; EXIT-SCAM MONITOR</span>
+      <h1 class="text-2xl sm:text-4xl font-black tracking-tight mb-3">机场跑路预警与风险观察中心</h1>
+      <p class="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed">
+        不能因为官网临时打不开、单次测速超时或群聊传言就认定机场跑路。本中心通过“官方公告核验 + 第三方多节点样本 + 历史运营连续性”三层交叉验证，帮助用户理性判断风险。
+      </p>
+    </section>
+
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+        <h2 class="text-base font-extrabold text-slate-900 mb-2">1. 临时维护 vs 永久停运</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          临时维护或上游故障通常会在 Telegram 频道/工单系统说明原因并暂停新购；真正跑路往往伴随工单系统关闭、频道清空、域名长期失联且无任何上游波动背景。
+        </p>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+        <h2 class="text-base font-extrabold text-slate-900 mb-2">2. 降低预付风险原则</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          优先选择支持月付或按量计费的机场作为主力或备用，避免在运营历史不足 6 个月的新站点一次性购买多年大额套餐。
+        </p>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+        <h2 class="text-base font-extrabold text-slate-900 mb-2">3. 突发断连自救顺序</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          先检查本地系统时间与客户端内核版本，再核对官方频道公告与订阅到期状态，必要时切换月付备用线路，切勿向陌生私信泄露订阅链接。
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
+      <h2 class="text-xl font-extrabold text-slate-900">近期风险与异常事件追踪档案</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {newsEvents.map((ev) => (
+          <a href={`/news/${ev.slug}/`} class="block p-5 rounded-2xl border border-slate-200 hover:border-blue-400 transition">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-bold text-slate-900">{ev.brand}</span>
+              <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-rose-100 text-rose-700">{ev.status}</span>
+            </div>
+            <h3 class="font-bold text-sm text-slate-800 mb-1">{ev.title}</h3>
+            <p class="text-xs text-slate-500">最后核验：{ev.lastVerifiedAt} · 信源：{ev.sourceType}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+      <h2 class="text-xl font-extrabold text-slate-900 mb-4">风险防范与故障排查必读指南</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm font-bold">
+        <a href="/blog/airport-mass-outage-guide/" class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-400">机场大面积线路故障时怎么办？ →</a>
+        <a href="/blog/why-multiple-airports-timeout/" class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-400">为什么多个机场同时出现节点超时？ →</a>
+        <a href="/blog/distinguish-maintenance-vs-exit-scam/" class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-400">临时维护与永久停运怎么区分？ →</a>
+        <a href="/blog/protect-account-after-outage/" class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-400">失联后如何保护账户与预付款？ →</a>
+        <a href="/blog/reduce-prepayment-risk-guide/" class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-400">选购机场如何降低长期预付风险？ →</a>
+        <a href="/blog/airport-exit-scam-warning-guide/" class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-400">机场跑路预警观察指标详解 →</a>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>

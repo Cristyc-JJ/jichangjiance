@@ -1,0 +1,21 @@
+name: Hotspot & Status Monitor
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+jobs:
+  track-hotspots:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run hotspot tracker (with deduplication & editorial draft output)
+        run: node scripts/hotspot-tracker.mjs

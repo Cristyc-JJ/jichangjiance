@@ -1,0 +1,66 @@
+{
+  "dataset": "机场检测观察 2026年12月运行状态与公开监测脱敏档案",
+  "generated_at": "2026-12-17T21:25:00+08:00",
+  "license": "CC BY-NC 4.0",
+  "methodology_url": "https://jichangjiance.net/methodology/",
+  "records": [
+    {
+      "brand": "吹雪云",
+      "status": "大面积连接异常",
+      "source_type": "官方公告",
+      "source_url": "https://t.me/chuixueyun/45",
+      "last_verified_at": "2026-12-17 21:25",
+      "summary": "官方 Telegram 第45号公告称 18:00 起节点全部故障，系亚马逊高风控与上游 IPA 接口故障"
+    },
+    {
+      "brand": "良心云",
+      "status": "部分线路异常",
+      "source_type": "第三方检测",
+      "source_url": "https://cejichang.com/airports/liangxinyun",
+      "last_verified_at": "2026-12-17 21:21",
+      "summary": "cejichang.com 晚间 14 节点样本 2/14 在线；同日 15:44 快照 29/34 在线；30天存活率 92%"
+    },
+    {
+      "brand": "EdgeNova",
+      "status": "正常运行",
+      "source_type": "官网公开资料",
+      "last_verified_at": "2026-12-17 21:00",
+      "summary": "全线 IEPL 物理专线 + VLESS"
+    },
+    {
+      "brand": "极连云",
+      "status": "正常运行",
+      "source_type": "官网公开资料",
+      "last_verified_at": "2026-12-17 21:00",
+      "summary": "多站 BGP 中转架构"
+    },
+    {
+      "brand": "光年梯",
+      "status": "正常运行",
+      "source_type": "官网公开资料",
+      "last_verified_at": "2026-12-17 21:00",
+      "summary": "多线中转 + Hysteria2 大流量方案"
+    },
+    {
+      "brand": "速界",
+      "status": "正常运行",
+      "source_type": "官网公开资料",
+      "last_verified_at": "2026-12-17 21:00",
+      "summary": "BGP 专线低抖动方案"
+    },
+    {
+      "brand": "云图机场",
+      "status": "正常运行",
+      "source_type": "官网公开资料",
+      "last_verified_at": "2026-12-17 21:00",
+      "summary": "物理专线 + 原生 IP 池"
+    },
+    {
+      "brand": "瞬云",
+      "status": "正常运行",
+      "source_type": "官网公开资料",
+      "last_verified_at": "2026-12-17 21:00",
+      "summary": "轻量 BGP 中转方案"
+    }
+  ]
+}

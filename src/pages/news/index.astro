@@ -1,0 +1,147 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { newsEvents } from '@/data/news';
+import { airportStatusRecords } from '@/data/statusRegistry';
+
+const abnormalBrands = airportStatusRecords.filter(
+  (r) => r.status === '部分线路异常' || r.status === '大面积连接异常' || r.status === '官方维护'
+);
+const normalBrands = airportStatusRecords.filter((r) => r.status === '正常运行');
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: '机场实时热点情报中心 - 故障追踪、恢复动态与官方公告核验',
+    url: 'https://jichangjiance.net/news/',
+    description: '实时核验机场线路故障、节点异常、官方维护公告与恢复进展，严格区分官方说明、第三方检测与本站核验结论。',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: 'https://jichangjiance.net/' },
+      { '@type': 'ListItem', position: 2, name: '热点情报中心', item: 'https://jichangjiance.net/news/' },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="机场实时热点情报中心：故障公告核验、节点异常与恢复追踪 - 机场检测观察"
+  description="2026年12月最新机场热点情报：吹雪云节点故障公告核验、良心云运行状态追踪。严格区分官方公告、第三方检测与已确认事实，不造谣不乱判跑路。"
+  keywords={['机场故障公告', '吹雪云跑路', '良心云最新消息', '机场节点超时', '机场跑路核验', '机场恢复进展']}
+  jsonLd={schema}
+>
+  <Header />
+
+  <main class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <nav class="flex items-center gap-2 text-sm text-slate-500 font-medium">
+      <a href="/" class="hover:text-blue-600">首页</a>
+      <span>/</span>
+      <span class="text-blue-600 font-semibold">实时热点情报中心</span>
+    </nav>
+
+    <section class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 rounded-3xl p-6 sm:p-10 text-white shadow-lg">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-200 text-xs font-bold mb-4">
+        <span class="w-2 h-2 rounded-full bg-rose-400 animate-ping"></span>
+        <span>REAL-TIME INTELLIGENCE · 持续核验更新</span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-black tracking-tight mb-3">机场实时热点情报中心</h1>
+      <p class="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed">
+        集中追踪机场节点离线、上游线路波动、官方维护公告与恢复进展。本站坚持“先核验信源、再发布结论”，不因单次官网打不开、单次测速超时或群聊传言而直接定性为“跑路”。
+      </p>
+      <div class="mt-6 flex flex-wrap gap-3 text-xs font-semibold">
+        <a href="/status/" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition">查看全站运行状态表 →</a>
+        <a href="/risk/" class="px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/30 transition">跑路风险预警与自救指南 →</a>
+        <a href="/methodology/" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 transition">了解核验与检测口径 →</a>
+      </div>
+    </section>
+
+    <!-- 异常与关注品牌速览 -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-white rounded-2xl border border-rose-200 p-6 shadow-xs">
+        <h2 class="text-lg font-extrabold text-slate-900 mb-3 flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+          最近异常 / 重点观察品牌
+        </h2>
+        <div class="space-y-3">
+          {abnormalBrands.map((b) => (
+            <a href={b.detailUrl} class="block p-4 rounded-xl bg-rose-50/60 border border-rose-200/80 hover:border-rose-400 transition">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-bold text-slate-900">{b.name}</span>
+                <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-rose-100 text-rose-700">{b.status}</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">{b.sampleSummary}</p>
+              <div class="mt-2 text-[11px] text-slate-500 flex items-center justify-between">
+                <span>信源类型：{b.sourceType}</span>
+                <span>核验：{b.lastVerifiedAt}</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-emerald-200 p-6 shadow-xs">
+        <h2 class="text-lg font-extrabold text-slate-900 mb-3 flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+          近期稳定运行参考品牌
+        </h2>
+        <div class="space-y-2.5">
+          {normalBrands.slice(0, 4).map((b) => (
+            <a href={b.detailUrl} class="block p-3.5 rounded-xl bg-emerald-50/40 border border-emerald-200/70 hover:border-emerald-400 transition">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-slate-900 text-sm">{b.name}（{b.lineType}）</span>
+                <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-100 text-emerald-700">{b.status}</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1">{b.note}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 热点事件专题列表 -->
+    <section class="space-y-4">
+      <h2 class="text-2xl font-black text-slate-900">最新热点核验专题（同一事件原地持续更新）</h2>
+      <div class="grid grid-cols-1 gap-6">
+        {newsEvents.map((event) => (
+          <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs hover:shadow-md transition">
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="px-2.5 py-1 text-xs font-bold rounded-lg bg-slate-900 text-white">{event.brand}</span>
+              <span class="px-2.5 py-1 text-xs font-bold rounded-lg bg-rose-100 text-rose-700">{event.status}</span>
+              <span class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-blue-50 text-blue-700">信源：{event.sourceType}</span>
+              <span class="text-xs text-slate-500 ml-auto">最后核验：{event.lastVerifiedAt}</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 mb-2">
+              <a href={`/news/${event.slug}/`} class="hover:text-blue-600 transition">{event.title}</a>
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">{event.description}</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs bg-slate-50 rounded-xl p-4 border border-slate-200/70 mb-4">
+              <div>
+                <strong class="text-slate-900 block mb-1">已确认事实：</strong>
+                <ul class="list-disc pl-4 space-y-1 text-slate-600">
+                  {event.confirmedFacts.slice(0, 2).map((f) => <li>{f}</li>)}
+                </ul>
+              </div>
+              <div>
+                <strong class="text-slate-900 block mb-1">尚待核实 / 恢复进展：</strong>
+                <p class="text-slate-600 leading-relaxed">{event.recoveryProgress}</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <span class="text-xs text-slate-500">原始出处：{event.sourceName}</span>
+              <a href={`/news/${event.slug}/`} class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">
+                查看完整事件档案与时间线 →
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>

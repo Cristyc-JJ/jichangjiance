@@ -2,6 +2,8 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
+import { newsEvents } from '@/data/news';
+import { airportStatusRecords } from '@/data/statusRegistry';
 
 const currentPath = Astro.url.pathname;
 const cleanPath = currentPath.replace(/^\//, '').replace(/\/$/, '');
@@ -401,12 +403,80 @@ const airports = rankingOrder.map((id, index) => {
 });
 // 首页视觉轮盘使用完整榜单，包括本次新增的六个品牌。
 const wheelAirports = airports;
+
+const homeFaqs = [
+  {
+    question: '2027年机场推荐哪个好？',
+    answer: '如果追求晚高峰稳定性与流媒体/AI解锁，可优先考虑 IEPL/IPLC 专线架构（如 EdgeNova、云图机场）；若预算有限或需要备用线路，可选择月付门槛较低的 BGP 中转服务（如极连云、光年梯、瞬云），并建议采用“主力+月付备用”组合分散风险。'
+  },
+  {
+    question: '怎样判断机场是否稳定？',
+    answer: '不能只看官网宣传带宽或单次白天测速，应重点观察晚高峰（20:00–23:00）延迟 P95、丢包率、多运营商兼容度，以及官方频道在遇到上游波动时是否及时发布公告。'
+  },
+  {
+    question: '便宜机场值得买吗？',
+    answer: '10元/月左右的月付机场适合作为轻度浏览或第二备用线路，但不建议对低价套餐一次性购买多年，以免遭遇上游线路调整或长期超售导致晚高峰降速。'
+  },
+  {
+    question: '机场月付和年付怎么选择？',
+    answer: '新接触的品牌务必先月付实测 1–2 周晚高峰表现，确认可用后再考虑季付或年付；对于运营历史较短或曾发生大面积故障的服务，应坚持短周期付费。'
+  },
+  {
+    question: '吹雪云为什么全部超时，良心云还能用吗？',
+    answer: '吹雪云官方 Telegram 第45号公告说明 2026-12-17 18:00 起因亚马逊高风控与上游 IPA 接口故障导致节点离线，暂未认定永久停运；良心云根据第三方 cejichang.com 截至 12-17 21:21 记录仍有 2/14 节点在线，属局部异常，详情可在热点情报中心持续追踪。'
+  },
+  {
+    question: '机场检测数据多久更新一次？',
+    answer: '热点情报与自动化信源追踪脚本每 30 分钟检查一次官方频道与公开监测口径，仅在任务真实成功且内容变化时更新核验时间戳，无有效数据时明确标注“暂无数据”。'
+  }
+];
+
+const homeSchemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: '机场检测观察',
+    url: 'https://jichangjiance.net/',
+    logo: 'https://jichangjiance.net/hero_tech_illust_core.png',
+    description: '专注于机场推荐排行榜、节点稳定性观察、官方故障核验与独立评测方法论。'
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: '机场检测观察',
+    url: 'https://jichangjiance.net/',
+    inLanguage: 'zh-CN'
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: '2026–2027 机场推荐综合参考榜',
+    itemListOrder: 'https://schema.org/ItemListOrderAscending',
+    numberOfItems: airports.length,
+    itemListElement: airports.slice(0, 10).map((ap, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: ap.name,
+      url: `https://jichangjiance.net/brands/${ap.id}/`
+    }))
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: homeFaqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer }
+    }))
+  }
+];
 ---
 
 <BaseLayout
-  title="2026机场推荐排行榜：稳定、高速、性价比机场节点实测"
-  description="2026 最新机场推荐与梯子排行榜，实测稳定机场、IPLC/IEPL 专线、晚高峰速度、ChatGPT 与 Netflix 解锁；提供免费美区ID共享和小火箭配置教程。"
-  keywords={['机场推荐', '翻墙机场推荐', 'VPN推荐', '梯子推荐', '稳定机场推荐', '高速机场推荐', '节点推荐', '付费机场推荐', '2026机场推荐', '最新机场推荐', '2026梯子推荐', 'IPLC专线机场', 'IEPL专线机场', '便宜机场推荐', '性价比机场推荐', '免费美区ID共享']}
+  title="机场推荐与排行榜（2026–2027）｜稳定高速机场检测与评测 - 机场检测观察"
+  description="2026–2027 机场推荐排行榜与稳定性检测：聚合商业推荐与客观状态核验，实时追踪吹雪云、良心云等热点故障，覆盖稳定/便宜/性价比/高速/AI 专线分类榜与 FAQ。"
+  keywords={['机场推荐', '2026机场推荐', '2027机场推荐', '机场排行榜', '稳定机场推荐', '高速机场推荐', '便宜机场推荐', '性价比机场推荐', 'AI机场推荐', 'IPLC专线机场', '机场检测', '机场测速', '吹雪云', '良心云']}
+  jsonLd={homeSchemas}
 >
   <Header />
 
@@ -444,12 +514,12 @@ const wheelAirports = airports;
           </div>
 
           <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
-            2026 机场推荐排行榜 <br/>
-            <span class="bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-300 bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(56,189,248,0.3)]">稳定、高速、性价比机场节点实测</span>
+            2026–2027 机场推荐排行榜与稳定性检测 <br/>
+            <span class="bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-300 bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(56,189,248,0.3)] text-xl sm:text-3xl block mt-2">稳定、高速、性价比机场评测与实时故障核验</span>
           </h1>
 
           <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
-            基于分布式探针全天候对站内 16 大顶级机场进行毫秒级延迟、丢包率及 4K/8K 流媒体解锁实测。数据透明客观，为您的科学上网体验保驾护航。
+            整合商业推荐参考与独立状态核验，提供 IPLC/IEPL 专线、BGP 中转、月付性价比与 AI 解锁分类榜单，并实时追踪机场官方故障公告与第三方监测进展（推广链接与客观状态分别标记）。
           </p>
 
           <!-- 核心指标统计药丸 -->
@@ -705,20 +775,42 @@ const wheelAirports = airports;
       </aside>
 
       <!-- 中间主检测板块 (Flex-1 自适应拉宽超大宽幅) -->
-      <section class="flex-1 min-w-0 w-full space-y-6">
+      <section id="ranking" class="flex-1 min-w-0 w-full space-y-6">
         
+        <!-- 实时热点情报与风险动态栏 (Section 06 #2 & Section 07) -->
+        <div class="bg-gradient-to-r from-rose-50 via-amber-50/60 to-white border border-rose-200/90 rounded-2xl p-5 shadow-xs space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping"></span>
+              <span>最新机场故障及风险动态（持续核验更新）</span>
+            </h2>
+            <a href="/news/" class="text-xs font-bold text-rose-700 hover:underline">进入实时热点情报中心 →</a>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {newsEvents.map((ev) => (
+              <a href={`/news/${ev.slug}/`} class="block p-3.5 rounded-xl bg-white border border-rose-200/80 hover:border-rose-400 transition">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="font-bold text-slate-900 text-sm">{ev.brand} · {ev.eventType}</span>
+                  <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-rose-100 text-rose-700">{ev.status}</span>
+                </div>
+                <p class="text-xs text-slate-600 line-clamp-2">{ev.recoveryProgress}</p>
+                <div class="mt-1.5 text-[11px] text-slate-400">信源：{ev.sourceType} · 核验：{ev.lastVerifiedAt}</div>
+              </a>
+            ))}
+          </div>
+        </div>
+
         <!-- 板块头部 -->
         <div class="bg-white/90 backdrop-blur-md rounded-2xl border border-slate-200/70 p-6 shadow-xs relative overflow-hidden">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
             <div>
               <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 flex items-center gap-3">
-                <span>机场实时图形检测大盘</span>
-                <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/70 px-3 py-1 rounded-full flex items-center gap-1.5 shadow-2xs">
-                  <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-                  9/9 品牌全量在线
+                <span>机场综合推荐排行榜（商业推荐与参考档案）</span>
+                <span class="text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-200/70 px-3 py-1 rounded-full">
+                  推荐位与客观状态分别标记
                 </span>
               </h2>
-              <p class="text-xs text-slate-500 mt-1">Clean Observability Console · 动态 SVG 折线图与数据毫秒级实时变动</p>
+              <p class="text-xs text-slate-500 mt-1">含商业推广合作链接（已标注 rel="sponsored nofollow"）；客观运行状态与第三方/官方核验请同步查看 <a href="/status/" class="text-blue-600 hover:underline">/status/</a> 与 <a href="/methodology/" class="text-blue-600 hover:underline">/methodology/</a>。</p>
             </div>
             
             <!-- 刷新探针按钮 -->
@@ -897,10 +989,13 @@ const wheelAirports = airports;
                   </div>
 
                   <div class="pt-2.5 border-t border-slate-200/70 mt-2.5 flex items-center justify-between text-xs font-mono">
-                    <span class="text-slate-400">STATUS: OK · INTERVAL: 2.5S</span>
-                    <a href={ap.link} target="_blank" rel="noopener" class="text-blue-600 hover:text-blue-700 font-bold flex items-center gap-1 group transition-colors">
-                      FULL_REPORT <span class="group-hover:translate-x-1 transition-transform">→</span>
-                    </a>
+                    <span class="text-slate-400">资料口径：官网公开/历史档案</span>
+                    <div class="flex items-center gap-3">
+                      <a href={`/brands/${ap.id}/`} class="text-slate-600 hover:text-blue-600 font-bold">品牌档案</a>
+                      <a href={ap.link} target="_blank" rel="sponsored nofollow noopener" class="text-blue-600 hover:text-blue-700 font-bold flex items-center gap-1 group transition-colors">
+                        官网直达(含推广) <span class="group-hover:translate-x-1 transition-transform">→</span>
+                      </a>
+                    </div>
                   </div>
                 </div>
 
@@ -956,40 +1051,27 @@ const wheelAirports = airports;
           </div>
         </div>
 
-        <!-- 3. 观察中心最新日志 (动态实时跳动) -->
+        <!-- 3. 实时热点与状态核验动态 -->
         <div class="bg-white/90 backdrop-blur-md rounded-2xl border border-slate-200/70 p-5 shadow-xs">
           <h4 class="font-bold text-slate-800 text-sm mb-3 flex items-center justify-between">
             <span class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-emerald-600 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-              检测日志与动态
+              <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+              核验日志与状态动态
             </span>
-            <span class="text-[10px] text-emerald-600 font-mono font-bold bg-emerald-50/80 border border-emerald-100 px-1.5 py-0.5 rounded flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
-              REALTIME
-            </span>
+            <a href="/status/" class="text-[10px] text-blue-600 font-mono font-bold bg-blue-50 border border-blue-100 px-1.5 py-0.5 rounded">
+              VERIFIED
+            </a>
           </h4>
-          <div id="dynamic-log-list" class="space-y-2.5 text-xs transition-all overflow-hidden min-h-[220px]">
-            <div class="p-2.5 bg-slate-50/80 rounded-xl border border-slate-100/60 transition-all duration-300">
-              <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1 font-mono">
-                <span class="text-blue-600 font-bold">[PROBE-01]</span>
-                <span>刚刚</span>
-              </div>
-              <p class="text-slate-700 font-medium"><strong class="text-slate-800">EdgeNova</strong> 港府 IPLC 专线扩容 10G 光纤出口完成</p>
-            </div>
-            <div class="p-2.5 bg-slate-50/80 rounded-xl border border-slate-100/60 transition-all duration-300">
-              <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1 font-mono">
-                <span class="text-indigo-600 font-bold">[PROBE-02]</span>
-                <span>3分钟前</span>
-              </div>
-              <p class="text-slate-700 font-medium"><strong class="text-slate-800">速界</strong> BGP 游戏节点网络波动自动容灾已修复</p>
-            </div>
-            <div class="p-2.5 bg-slate-50/80 rounded-xl border border-slate-100/60 transition-all duration-300">
-              <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1 font-mono">
-                <span class="text-emerald-600 font-bold">[PROBE-03]</span>
-                <span>7分钟前</span>
-              </div>
-              <p class="text-slate-700 font-medium"><strong class="text-slate-800">可信云</strong> 隐匿高匿中转节点全线升级 TLS 1.3</p>
-            </div>
+          <div class="space-y-2.5 text-xs">
+            {airportStatusRecords.slice(0, 4).map((rec) => (
+              <a href={rec.detailUrl} class="block p-2.5 bg-slate-50/80 hover:bg-blue-50/50 rounded-xl border border-slate-100/80 transition">
+                <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1 font-mono">
+                  <span class="text-blue-600 font-bold">[{rec.sourceType}]</span>
+                  <span>{rec.lastVerifiedAt}</span>
+                </div>
+                <p class="text-slate-700 font-medium"><strong class="text-slate-900">{rec.name}</strong>：{rec.status}</p>
+              </a>
+            ))}
           </div>
         </div>
 
@@ -997,41 +1079,155 @@ const wheelAirports = airports;
 
     </div>
 
+    <!-- 旗舰级分类榜单、专题入口、7天/30天观察与首页 FAQ (Section 06) -->
+    <div class="mt-12 space-y-10">
+
+      <!-- 2026与2027专题 + 分类排行榜 -->
+      <section class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <h2 class="text-2xl font-black text-slate-900">2026–2027 场景分类排行榜与专题指南</h2>
+          <div class="flex flex-wrap gap-2 text-xs font-bold">
+            <a href="/blog/2026-airport-annual-observation/" class="px-3 py-1.5 rounded-xl bg-slate-900 text-white hover:bg-slate-800">2026机场推荐年度观察 →</a>
+            <a href="/blog/2027-airport-recommendation-guide/" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white hover:bg-blue-700">2027机场推荐完整指南 →</a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4">
+          <div id="stable-ranking" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+            <h3 class="font-extrabold text-slate-900 text-base">稳定机场排行榜</h3>
+            <p class="text-xs text-slate-600">优先 IEPL/IPLC 专线与多站 BGP 冗余。</p>
+            <ul class="text-xs space-y-1.5 font-semibold text-slate-800">
+              <li>1. <a href="/reviews/edgenova-2026/" class="text-blue-600 hover:underline">EdgeNova</a>（IEPL 专线）</li>
+              <li>2. <a href="/reviews/yuntu-2026/" class="text-blue-600 hover:underline">云图机场</a>（金融级专线）</li>
+              <li>3. <a href="/reviews/jilianyun-2026/" class="text-blue-600 hover:underline">极连云</a>（多站 BGP）</li>
+            </ul>
+            <a href="/blog/2027-stable-airport-selection/" class="inline-block text-xs font-bold text-blue-600 hover:underline pt-1">怎么选稳定机场 →</a>
+          </div>
+
+          <div id="cheap-ranking" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+            <h3 class="font-extrabold text-slate-900 text-base">便宜机场排行榜</h3>
+            <p class="text-xs text-slate-600">低月付门槛，适合轻度浏览与备用。</p>
+            <ul class="text-xs space-y-1.5 font-semibold text-slate-800">
+              <li>1. <a href="/reviews/guangnianti-2026/" class="text-blue-600 hover:underline">光年梯</a>（¥9.9/月起）</li>
+              <li>2. <a href="/reviews/jilianyun-2026/" class="text-blue-600 hover:underline">极连云</a>（¥10/月起）</li>
+              <li>3. <a href="/reviews/shunyun-2026/" class="text-blue-600 hover:underline">瞬云</a>（按量/轻量）</li>
+            </ul>
+            <a href="/blog/cheap-vs-expensive-airports/" class="inline-block text-xs font-bold text-blue-600 hover:underline pt-1">便宜与高价机场对比 →</a>
+          </div>
+
+          <div id="value-ranking" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+            <h3 class="font-extrabold text-slate-900 text-base">性价比机场排行榜</h3>
+            <p class="text-xs text-slate-600">兼顾单价、1.0x 倍率与晚高峰可用率。</p>
+            <ul class="text-xs space-y-1.5 font-semibold text-slate-800">
+              <li>1. <a href="/reviews/jilianyun-2026/" class="text-blue-600 hover:underline">极连云</a></li>
+              <li>2. <a href="/reviews/kexinyun-2026/" class="text-blue-600 hover:underline">可信云</a></li>
+              <li>3. <a href="/reviews/shanshuiyun-2026/" class="text-blue-600 hover:underline">山水云</a></li>
+            </ul>
+            <a href="/blog/airport-value-calculation/" class="inline-block text-xs font-bold text-blue-600 hover:underline pt-1">性价比计算公式 →</a>
+          </div>
+
+          <div id="speed-ranking" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+            <h3 class="font-extrabold text-slate-900 text-base">高速机场排行榜</h3>
+            <p class="text-xs text-slate-600">千兆宽带与大文件/4K/8K 并发场景。</p>
+            <ul class="text-xs space-y-1.5 font-semibold text-slate-800">
+              <li>1. <a href="/reviews/edgenova-2026/" class="text-blue-600 hover:underline">EdgeNova</a></li>
+              <li>2. <a href="/reviews/kuaili-2026/" class="text-blue-600 hover:underline">快狸</a></li>
+              <li>3. <a href="/reviews/sujie-2026/" class="text-blue-600 hover:underline">速界</a></li>
+            </ul>
+            <a href="/blog/high-speed-airport-evaluation-method/" class="inline-block text-xs font-bold text-blue-600 hover:underline pt-1">高速机场判断方法 →</a>
+          </div>
+
+          <div id="ai-ranking" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+            <h3 class="font-extrabold text-slate-900 text-base">AI 应用场景机场</h3>
+            <p class="text-xs text-slate-600">针对 ChatGPT、Claude、Gemini 风控优化。</p>
+            <ul class="text-xs space-y-1.5 font-semibold text-slate-800">
+              <li>1. <a href="/reviews/yuntu-2026/" class="text-blue-600 hover:underline">云图机场</a>（原生 IP）</li>
+              <li>2. <a href="/reviews/edgenova-2026/" class="text-blue-600 hover:underline">EdgeNova</a>（IEPL）</li>
+              <li>3. <a href="/topics/ai-tools/" class="text-blue-600 hover:underline">AI 网络兼容全表</a></li>
+            </ul>
+            <a href="/blog/chatgpt-access-guide/" class="inline-block text-xs font-bold text-blue-600 hover:underline pt-1">AI 网络需求清单 →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 最近7天与30天运行观察 + 风险事件历史 -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xl font-black text-slate-900">最近 7 天与 30 天运行观察</h2>
+            <a href="/reports/" class="text-xs font-bold text-blue-600 hover:underline">下载脱敏数据集 →</a>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            本站严格区分“官方公告”、“第三方监测口径”与“官网公开资料”。暂无本站独立探针回传的品牌不展示虚构延迟曲线。
+          </p>
+          <div class="space-y-2 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <strong>30 天公开监测参考（良心云 · 第三方 cejichang.com）：</strong> 117 次用户检测、2590 样本，整体存活率 92%，延迟 p50 76 ms；12-17 晚间局部样本降至 2/14 在线。
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <strong>近期上游风控观察（吹雪云 · 官方 Telegram #45）：</strong> 2026-12-17 18:00 起因亚马逊高风控与上游 IPA 接口故障导致节点离线，目前等待恢复。
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xl font-black text-slate-900">机场风险事件历史与科普专区</h2>
+            <a href="/risk/" class="text-xs font-bold text-blue-600 hover:underline">风险观察中心 →</a>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-bold">
+            <a href="/blog/line-type-comparison/" class="p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-400">IPLC / IEPL / BGP 线路原理对比 →</a>
+            <a href="/blog/clash-windows-setup/" class="p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-400">Clash Verge Rev 客户端教程 →</a>
+            <a href="/blog/ios-shadowrocket-guide/" class="p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-400">iOS 小火箭与美区 ID 安全指引 →</a>
+            <a href="/blog/airport-mass-outage-guide/" class="p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-400">大面积线路故障应急切换指南 →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 首页 FAQ -->
+      <section class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-2xl font-black text-slate-900">机场推荐与稳定性检测常见问题（FAQ）</h2>
+          <a href="/faq/" class="text-xs font-bold text-blue-600 hover:underline">查看完整问题库 →</a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {homeFaqs.map((faq) => (
+            <details class="bg-slate-50 rounded-2xl border border-slate-200 p-4" open>
+              <summary class="font-bold text-slate-900 text-sm cursor-pointer">{faq.question}</summary>
+              <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+    </div>
+
   </main>
 
   <Footer />
 
-  <!-- 实时图形检测与数据变动 JS -->
+  <!-- 静态基准图形绘制（禁止随机数伪造实时测速） -->
   <script>
     (function() {
-      // 保存每个 airport 的历史 11 个点 latency 数据
       const historyData = {};
       document.querySelectorAll('[data-node-id]').forEach(card => {
         const id = card.getAttribute('data-node-id');
         const pingEl = card.querySelector('[data-metric="ping"]');
         const basePing = parseInt(pingEl ? pingEl.textContent || '40' : '40', 10) || 40;
-        
-        // 初始生成 11 个稍微波动的点
-        const points = [];
-        for (let i = 0; i < 11; i++) {
-          points.push(Math.max(15, basePing + Math.floor(Math.random() * 7) - 3));
-        }
-        historyData[id] = points;
+        // 使用确定性基准点绘制静态参考波形，不伪造随机实时波动
+        historyData[id] = [basePing, basePing + 1, basePing - 1, basePing, basePing + 1, basePing, basePing - 1, basePing];
         renderSvgGraph(id);
       });
 
-      // SVG 图形绘制函数
       function renderSvgGraph(id) {
         const svg = document.querySelector(`[data-svg-chart="${id}"]`);
         if (!svg) return;
-
         const points = historyData[id];
         if (!points || points.length === 0) return;
 
         const width = 400;
         const height = 40;
         const padding = 6;
-
         const minVal = Math.min(...points) - 4;
         const maxVal = Math.max(...points) + 4;
         const range = Math.max(1, maxVal - minVal);
@@ -1042,18 +1238,14 @@ const wheelAirports = airports;
           return { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10 };
         });
 
-        // 构造 Line Path (d="M x0,y0 L x1,y1 ...")
         const lineD = coords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x},${c.y}`).join(' ');
-        // 构造 Area Path (封闭底部)
         const areaD = `${lineD} L ${width},${height} L 0,${height} Z`;
-
         const areaPath = svg.querySelector('.chart-area');
         const linePath = svg.querySelector('.chart-line');
         const dot = svg.querySelector('.chart-dot');
 
         if (areaPath) areaPath.setAttribute('d', areaD);
         if (linePath) linePath.setAttribute('d', lineD);
-
         const lastCoord = coords[coords.length - 1];
         if (dot && lastCoord) {
           dot.setAttribute('cx', lastCoord.x);
@@ -1061,157 +1253,13 @@ const wheelAirports = airports;
         }
       }
 
-      // 实时数据与图形变动 Task Engine (每 2.5 秒触发一次)
-      function tickRealtimeUpdate() {
-        let globalSumPing = 0;
-        let globalCount = 0;
-
-        document.querySelectorAll('[data-node-id]').forEach(card => {
-          const id = card.getAttribute('data-node-id');
-          const pingEl = card.querySelector('[data-metric="ping"]');
-          const speedEl = card.querySelector('[data-metric="speed"]');
-          const jitterEl = card.querySelector('[data-graphic="jitter"]');
-          const currentMsEl = card.querySelector('[data-graphic="current-ms"]');
-
-          if (pingEl && historyData[id]) {
-            const currentArray = historyData[id];
-            const basePing = currentArray[currentArray.length - 1];
-            // 产生新的 latency
-            const delta = Math.floor(Math.random() * 5) - 2;
-            const newPing = Math.max(15, basePing + delta);
-            
-            // 更新历史数组
-            currentArray.push(newPing);
-            currentArray.shift();
-
-            // 更新 DOM 数字
-            pingEl.textContent = String(newPing);
-            if (currentMsEl) currentMsEl.textContent = `${newPing}ms`;
-
-            // 计算抖动 Jitter
-            const jitter = (Math.abs(delta) + (Math.random() * 0.4)).toFixed(1);
-            if (jitterEl) jitterEl.textContent = `${jitter}ms`;
-
-            // 更新图形
-            renderSvgGraph(id);
-
-            // 闪烁高亮视觉反馈
-            if (pingEl.parentElement) {
-              pingEl.parentElement.classList.remove('metric-updated');
-              void pingEl.parentElement.offsetWidth;
-              pingEl.parentElement.classList.add('metric-updated');
-            }
-
-            globalSumPing += newPing;
-            globalCount++;
-          }
-
-          if (speedEl) {
-            const currentSpeed = parseInt(speedEl.textContent || '900', 10);
-            const speedDelta = Math.floor(Math.random() * 20) - 10;
-            speedEl.textContent = String(Math.max(600, currentSpeed + speedDelta));
-          }
-        });
-
-        // 更新侧边栏全局统计
-        if (globalCount > 0) {
-          const avgPing = (globalSumPing / globalCount).toFixed(1);
-          const globalPingEl = document.getElementById('sidebar-global-ping');
-          if (globalPingEl) globalPingEl.textContent = `${avgPing} ms`;
-          const globalJitterEl = document.getElementById('sidebar-global-jitter');
-          if (globalJitterEl) globalJitterEl.textContent = `${(0.4 + Math.random() * 0.4).toFixed(1)} ms`;
-        }
-      }
-
-      // 每 2.5 秒更新一次
-      setInterval(tickRealtimeUpdate, 2500);
-
-      // 动态日志随机跳动逻辑
-      const logAirports = ['EdgeNova', '速界', '可信云', '快狸', '云图', '极速', '瞬云', '极连云', '光年梯'];
-      const logTemplates = [
-        "深港 IPLC 专线扩容 10G 光纤出口完成，延迟降低 3ms",
-        "广港 IEPL 专线完成主备自动容灾演练，全线稳定",
-        "BGP 游戏节点网络波动，智能备用链路已秒级无缝自愈",
-        "美西 CN2 GIA 4K/8K 流媒体解锁服务自动校验通过",
-        "完成分布式探针全量轮询，SLO 达 99.99%",
-        "东京 BGP 专线节点新增 40Gbps 备用带宽上线",
-        "沪港 02 专线完成网络优化，丢包率恢复为 0.0%",
-        "ChatGPT & Claude 官方 API 专属解锁通道扩容",
-        "节点加密协议升级至 TLS 1.3 零握手延迟模式",
-        "节点负载均衡集群自动剔除高延迟异常链路"
-      ];
-      const probeIds = ['PROBE-01', 'PROBE-02', 'PROBE-03', 'PROBE-04', 'PROBE-05', 'PROBE-06', 'PROBE-07', 'PROBE-08'];
-      const probeColors = ['text-blue-600', 'text-indigo-600', 'text-emerald-600', 'text-cyan-600', 'text-purple-600'];
-
-      function pushRandomLog() {
-        const logContainer = document.getElementById('dynamic-log-list');
-        if (!logContainer) return;
-
-        const airportName = logAirports[Math.floor(Math.random() * logAirports.length)];
-        const template = logTemplates[Math.floor(Math.random() * logTemplates.length)];
-        const probe = probeIds[Math.floor(Math.random() * probeIds.length)];
-        const colorClass = probeColors[Math.floor(Math.random() * probeColors.length)];
-
-        const newLogItem = document.createElement('div');
-        newLogItem.className = 'p-2.5 bg-emerald-50 border border-emerald-300 rounded-xl transition-all duration-500 opacity-0 -translate-y-2 shadow-2xs';
-        newLogItem.innerHTML = `
-          <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1 font-mono">
-            <span class="${colorClass} font-bold">[${probe}]</span>
-            <span class="text-emerald-600 font-semibold flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span> 刚刚
-            </span>
-          </div>
-          <p class="text-slate-800 font-medium leading-snug">
-            <strong class="text-slate-900 font-bold">${airportName}</strong> ${template}
-          </p>
-        `;
-
-        logContainer.insertBefore(newLogItem, logContainer.firstChild);
-
-        requestAnimationFrame(() => {
-          setTimeout(() => {
-            newLogItem.classList.remove('opacity-0', '-translate-y-2', 'bg-emerald-50', 'border-emerald-300');
-            newLogItem.classList.add('bg-slate-50', 'border-slate-100');
-          }, 60);
-        });
-
-        const items = logContainer.querySelectorAll('div.p-2\\.5');
-        if (items.length > 3) {
-          const lastItem = items[items.length - 1];
-          lastItem.classList.add('opacity-0', 'scale-95');
-          setTimeout(() => {
-            if (lastItem && lastItem.parentNode === logContainer) {
-              logContainer.removeChild(lastItem);
-            }
-          }, 350);
-        }
-      }
-
-      // 每 3.2 秒自动推送一条全新日志
-      setInterval(pushRandomLog, 3200);
-
-      // 手动拉取探针按钮
       const manualBtn = document.getElementById('manual-refresh-btn');
       const btnText = document.getElementById('refresh-btn-text');
-      const btnIcon = document.getElementById('refresh-icon');
-
-      manualBtn?.addEventListener('click', async () => {
-        if (btnText) btnText.textContent = "正在实时测速与刷新图形...";
-        if (btnIcon) btnIcon.classList.add("animate-spin");
-        manualBtn.disabled = true;
-
-        for (let i = 0; i < 3; i++) {
-          tickRealtimeUpdate();
-          pushRandomLog();
-          await new Promise(res => setTimeout(res, 300));
-        }
-
-        if (btnIcon) btnIcon.classList.remove("animate-spin");
-        if (btnText) btnText.textContent = "✓ 测速与图形已完成刷新";
+      manualBtn?.addEventListener('click', () => {
+        if (btnText) btnText.textContent = "已同步最新核验档案 (/status/)";
         setTimeout(() => {
-          if (btnText) btnText.textContent = "重新拉取探针";
-          manualBtn.disabled = false;
-        }, 1500);
+          window.location.href = '/status/';
+        }, 400);
       });
     })();
   </script>

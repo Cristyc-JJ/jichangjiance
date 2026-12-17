@@ -7,25 +7,29 @@ const depth = segments.length;
 const prefix = depth === 0 ? './' : '../'.repeat(depth);
 
 const footerLinks = {
-  '内容分类': [
-    { label: '新手教程', href: prefix + 'blog/index.html' },
-    { label: '机场优惠码', href: prefix + 'coupons/index.html' },
-    { label: '客户端教程与下载', href: prefix + 'downloads/index.html' },
-    { label: '科学上网知识库', href: prefix + 'knowledge/index.html' },
-    { label: '评测对比', href: prefix + 'reviews/index.html' },
+  '核心榜单与评测': [
+    { label: '2026–2027 机场推荐', href: '/' },
+    { label: '机场深度评测', href: '/reviews/' },
+    { label: '机场品牌档案', href: '/brands/' },
+    { label: '机场横向对比', href: '/compare/' },
+    { label: '机场优惠码', href: '/coupons/' },
   ],
-  '重要页面': [
-    { label: '机场检测推荐', href: depth === 0 ? './index.html' : prefix + 'index.html' },
-    { label: '机场评测', href: prefix + 'reviews/index.html' },
-    { label: '机场优惠码', href: prefix + 'coupons/index.html' },
-    { label: '客户端教程与下载', href: prefix + 'downloads/index.html' },
-    { label: '关于我们', href: prefix + 'about/index.html' },
+  '情报与数据中心': [
+    { label: '实时热点情报 (/news/)', href: '/news/' },
+    { label: '运行状态监控 (/status/)', href: '/status/' },
+    { label: '跑路风险预警 (/risk/)', href: '/risk/' },
+    { label: '月度检测报告 (/reports/)', href: '/reports/' },
+    { label: '检测方法论 (/methodology/)', href: '/methodology/' },
   ],
-  '友情链接': [
-    { label: '博客首页', href: prefix + 'blog/index.html' },
-    { label: 'AI工具', href: prefix + 'topics/ai-tools/index.html' },
-    { label: '科学上网', href: prefix + 'knowledge/index.html' },
-    { label: '问题库 (FAQ)', href: prefix + 'faq/index.html' },
+  '教程与知识库': [
+    { label: '科学上网知识库', href: '/knowledge/' },
+    { label: '博客文章归档', href: '/blog/' },
+    { label: '客户端教程与下载', href: '/downloads/' },
+    { label: 'AI 工具专题', href: '/topics/ai-tools/' },
+    { label: '美区 Apple ID 指南', href: '/apple-id/' },
+    { label: '问题库 (FAQ)', href: '/faq/' },
+    { label: 'HTML 站点地图', href: '/html-sitemap/' },
+    { label: '关于我们', href: '/about/' },
   ],
 };
 ---
